@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kararı sen ver · NAKI</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#09090b;--fg:#f6f4fa;--soft:#aaa7b4;--line:#302d37;--accent:#bc9cff;--royal:#6d28d9;--fill:#201731;--bar:#a879ff;--head:68px}
+:root.light{color-scheme:light;--bg:#f8f7fa;--fg:#18151d;--line:#dad6df;--soft:#635f6a;--accent:#6d28d9;--fill:#ede5ff;--bar:#6d28d9}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+header,.row,.tools,.brand,.choices,.switch,.meta{display:flex;align-items:center}
+header,.row,.switch{justify-content:space-between}
+header{height:var(--head);background:var(--bg);padding:0 5vw;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brand{letter-spacing:.08em;font-weight:700;gap:10px;font-size:15px}
+.brand svg{color:var(--accent)}
+.brand span{font-size:12px;font-weight:500;color:var(--soft);letter-spacing:0;border-left:1px solid var(--line);padding-left:14px;margin-left:6px}
+.tools{gap:18px;font-size:13px;font-weight:600}
+.tools a{font-weight:500;color:var(--soft);margin-right:12px}
+.tools button{min-height:36px;min-width:28px}
+.tools button:hover,.tools a:hover,.next:hover,.link:hover{color:var(--accent)}
+main{max-width:1260px;margin:auto;padding:0 6vw;display:grid;grid-template-columns:45% 45%;justify-content:space-between;align-items:start}
+aside{position:sticky;top:var(--head);height:calc(100svh - var(--head));display:flex;flex-direction:column;justify-content:center;z-index:2;background:var(--bg)}
+.meta{justify-content:space-between;color:var(--soft);margin-bottom:16px}
+small,.meta,.kicker{font:600 11px/1.4 "Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.meta b{color:var(--fg);font-size:13px;letter-spacing:.05em}
+.card{position:relative;aspect-ratio:1.626;width:100%;border-radius:5% / 8%;overflow:hidden;background:#1b132c;box-shadow:0 22px 42px #0002;isolation:isolate;color:white}
+.card:after{content:"";position:absolute;inset:0;border:1px solid #ffffff38;border-radius:inherit;pointer-events:none}
+.card>svg{width:100%;height:100%;display:block}
+.receipt{margin:22px 0 0;padding-bottom:20px;border-bottom:1px dashed var(--line)}
+.receipt strong{font-size:clamp(21px,2.1vw,30px);letter-spacing:-.05em;font-weight:550}
+.receipt span{color:var(--soft);font-size:15px}
+.meter{padding-top:20px}
+.meter strong{font-size:32px;font-weight:550;letter-spacing:-.055em}
+.meter small{color:var(--soft);letter-spacing:.07em}
+.track{position:relative;height:6px;border-radius:6px;background:var(--line);margin:12px 0}
+.track i{position:absolute;inset:0 auto 0 0;width:0%;background:var(--bar);border-radius:6px;transition:width .48s cubic-bezier(.2,.7,.3,1)}
+.track:after{content:"";position:absolute;left:75%;top:-5px;width:2px;height:16px;background:var(--fg)}
+.caption,.caption button{font-size:13px;color:var(--soft)}
+.caption button{color:var(--accent);padding:6px 0}
+section{min-height:calc(100svh - var(--head));display:flex;flex-direction:column;justify-content:center;padding:65px 0;scroll-margin-top:var(--head);position:relative}
+section+section,#end,.step:first-child{border-top:1px solid var(--line)}
+.kicker,.delta,.link{color:var(--accent)}
+h1,h2,p{margin:0}
+h1,h2{font-weight:550;line-height:1.02;letter-spacing:-.06em;text-wrap:balance}
+h1{font-size:clamp(58px,6.5vw,98px);margin:20px 0 24px}
+h2{font-size:clamp(40px,4.6vw,69px)}
+p{color:var(--soft);font-size:clamp(17px,1.55vw,22px);letter-spacing:-.019em;max-width:24em;line-height:1.52}
+p b{color:var(--fg);font-weight:500}
+.choices{gap:10px;margin:28px 0 16px}
+.choices button{border:1px solid var(--line);border-radius:30px;padding:14px 22px;font-size:15px;font-weight:550;transition:background .2s}
+.choices button:last-child{background:var(--royal);border-color:var(--royal);color:white}
+.choices button:hover{box-shadow:0 0 0 2px var(--accent)}
+.choices button[aria-pressed=true]:before{content:"✓  "}
+.next{align-self:flex-start;padding:10px 0;display:flex;align-items:center;gap:12px;color:var(--soft);font-size:14px}
+.next:before{content:"↓";font-size:20px;color:var(--accent)}
+.delta{font-size:clamp(82px,9vw,143px);font-weight:400;letter-spacing:-.075em;line-height:1.2;margin:6px 0 18px}
+.step p{margin:22px 0 18px}
+.avatar{width:clamp(138px,15vw,205px);aspect-ratio:1;object-fit:cover;display:block;border-radius:50%;margin:0 0 24px;background:#1c102b;box-shadow:0 0 0 1px #7d4cc855}
+#end h2{font-size:clamp(32px,3.5vw,52px);margin:12px 0 23px}
+.switch{gap:12px;border-block:1px solid var(--line);padding:16px 0;width:100%;font-weight:550}
+.switch i{position:relative;border-radius:20px;width:50px;height:28px;background:#65616d}
+.switch i:before{content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:white;transition:transform .2s}
+.switch[aria-checked=true] i{background:var(--royal)}
+.switch[aria-checked=true] i:before{transform:translateX(22px)}
+#outcome{padding:15px 0 6px;font-size:17px}
+#end .choices{margin:12px 0 20px}
+.link{font-size:15px;font-weight:550}
+#end .row{gap:12px;flex-wrap:wrap}
+#end .row button{color:var(--soft);font-size:14px;padding:6px 0}
+#edit{color:var(--accent)}
+#edit:empty{display:none}
+@media(min-width:1500px){main{padding:0 50px}}
+@media(max-height:680px) and (min-width:761px){.card{width:84%;align-self:center}.meta,.receipt,.meter{width:84%;align-self:center}.receipt{margin-top:12px;padding-bottom:10px}.meter{padding-top:10px}}
+@media(max-width:760px){
+:root{--head:52px;--pin:235px}
+header{padding:0 5%}.brand{font-size:13px;gap:5px}.brand span{display:none}.tools{gap:8px;font-size:12px}.tools a{margin-right:4px}
+main{display:block;padding:0 6%;max-width:550px}
+aside{height:var(--pin);display:grid;grid-template-columns:50% 46%;grid-template-rows:24px 1fr 74px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.meta,.meter{grid-column:1/-1;margin:0}.meta,.meta b{font-size:10px}
+.receipt{margin:0;border:none;display:block;padding:0;text-align:right}.receipt span,.receipt strong{display:block}.receipt strong{font-size:23px}.receipt span{font-size:14px}.card{max-height:114px;width:auto;max-width:100%}
+.meter{padding:0}.meter strong{font-size:22px}.meter small{font-size:10px}.track{margin:7px 0;height:4px}.track:after{height:12px;top:-4px}.caption,.caption button{font-size:12px}.caption button{padding:0}
+section{min-height:calc(100svh - var(--head) - var(--pin));scroll-margin-top:calc(var(--head) + var(--pin));padding:36px 0}
+h1{font-size:clamp(47px,12vw,64px);margin:12px 0 16px}h2{font-size:40px}p{font-size:17px}.choices{margin:20px 0 8px}.choices button{padding:12px 15px;font-size:14px;flex:1}.delta{font-size:74px;margin:0 0 12px}.step p{margin:16px 0 10px}.avatar{width:128px;margin-bottom:16px}#end h2{font-size:32px}
+}
+@media(max-height:650px) and (max-width:760px){:root{--pin:155px}aside{grid-template-rows:0 70px 65px}.meta{visibility:hidden}.card{max-height:68px}.receipt strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#scenarioNote{margin:0 0 14px;color:var(--mut)}
+@media(max-width:760px){
+ #end{padding:18px 0}
+ #end .speaker{display:flex;align-items:center;gap:13px}
+ #end .avatar{width:62px;margin:0}
+ #end h2{font-size:clamp(25px,7vw,34px);margin:12px 0}
+ #end .row{gap:12px;flex-wrap:wrap}
+ #end .choices{margin:8px 0 12px}
+ #end .switch{padding:12px 0}
+ #end #outcome{font-size:15px;padding:10px 0 2px}
+ #end .link,#end #restart{font-size:13px}
+}
+#end .speaker{display:flex;align-items:center;gap:14px}
+#end .speaker .avatar{width:72px;margin:0}
+#end h2{font-size:clamp(28px,3vw,45px);margin:16px 0}
+#end h3{font-size:21px;line-height:1.2;margin:0 0 10px}
+#end .choices button[aria-pressed=true],#start .choices button[aria-pressed=true]{box-shadow:0 0 0 2px var(--accent)}
+#start .choices button:disabled{opacity:.74;cursor:default}
+#compare{padding-block:16px;border-top:1px solid var(--line)}
+.verdict{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.verdict b{display:block;font-size:clamp(17px,1.6vw,23px);font-weight:600;letter-spacing:-.025em}
+.verdict small{color:var(--soft);letter-spacing:.05em}
+.verdict div:last-child b,.verdict>span{color:var(--accent)}
+#feedback{margin:13px 0 3px;font-size:16px;font-weight:600}
+#why,#reasonLabel,#startHint,#scenarioNote{font-size:14px;color:var(--soft);max-width:100%}
+#reasons{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+#reasons button{border:1px solid var(--line);border-radius:18px;font-size:13px;padding:8px 13px}
+#reasons button[aria-pressed=true]{background:var(--fill);color:var(--accent);border-color:var(--accent)}
+#reasonLabel{display:block;margin-top:14px}
+#end .whatif{margin:8px 0 20px;padding:15px 0 0;border-top:1px solid var(--line)}
+#end .switch{padding:10px 0;border:0}
+#outcome{font-weight:550;color:var(--fg);max-width:none}
+#scenarioNote{margin-top:6px}
+#end [hidden]{display:none}
+@media(max-width:760px){#end .speaker .avatar{width:54px}#end .choices button{padding-inline:7px}#end h3{font-size:18px}.verdict{gap:6px}}
+@media(prefers-reduced-motion:no-preference){#compare:not([hidden]){animation:enter .26s ease-out}@keyframes enter{from{opacity:0;transform:translateY(6px)}}}
+</style></head><body>
+<header>
+<a href="#start" class="brand"><svg width="24" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 16 9 3h5L6 16zM10 21l8-13h5l-8 13z"/></svg>NAKI<span data-tr="Kart incelemesi" data-en="Card review"></span></a>
+<div class="tools"><a href="#desk" data-open-desk data-tr="İşlemlere geç →" data-en="Open desk →"></a><button id="theme"></button><button id="lang"></button></div>
+</header>
+<main>
+<aside>
+<div class="meta"><b>20.07</b><span data-tr="Kurgusal işlem" data-en="Fictional transaction"></span></div>
+<div class="card">
+<svg viewBox="0 0 520 320" role="img" aria-label="NAKI · Nocturne">
+<defs>
+<linearGradient id="ink" x2=".95" y2="1"><stop stop-color="#302343"/><stop offset=".54" stop-color="#161220"/><stop offset="1" stop-color="#281346"/></linearGradient>
+<linearGradient id="foil" x2=".8" y2="1"><stop stop-color="#ae9ebc"/><stop offset=".4" stop-color="#f2eafa"/><stop offset="1" stop-color="#817390"/></linearGradient>
+<clipPath id="moon"><circle cx="416" cy="153" r="121"/></clipPath>
+</defs>
+<rect width="520" height="320" fill="url(#ink)"/>
+<circle cx="416" cy="153" r="121" fill="#6d28d9"/>
+<g clip-path="url(#moon)" stroke="#d6b8ff" fill="none" stroke-width=".9" id="etch"></g>
+<g stroke="#a783ee" stroke-opacity=".65" stroke-width=".65" fill="none" id="wave"></g>
+<g fill="#fff" font-family="Segoe UI, sans-serif">
+<path d="M36 57 51 32h10L46 57zM52 65l15-25h10L62 65z"/>
+<text x="87" y="59" font-size="24" letter-spacing="3" font-weight="600">NAKI</text>
+<text x="481" y="54" text-anchor="end" font-size="12" letter-spacing="3">NOCTURNE</text>
+<text x="38" y="269" font-size="19" letter-spacing="5">••••  ••••  ••••  7446</text>
+<text x="38" y="295" font-size="10" opacity=".65" letter-spacing="3">EDITION  /  01</text></g>
+<g transform="translate(38 121)" stroke="#62566a" stroke-width="1.2"><rect width="60" height="46" rx="9" fill="url(#foil)"/><path d="M0 15h15l6-6V0m17 0v10l7 5h15M0 31h15l6 6v9m17 0V36l7-5h15M15 15v16m30-16v16" fill="none"/></g>
+<path d="M111 137q4 7 0 14m6-18q7 11 0 22m6-26q10 15 0 30" fill="none" stroke="#e1d7ed" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+<div class="row receipt"><span data-tr="Elektronik" data-en="Electronics"></span><strong id="price"></strong></div>
+<div class="meter" aria-live="polite"><div class="row"><small id="status"></small><strong id="score"></strong></div>
+<div class="track"><i></i></div><div class="row caption"><span id="hint"></span><button id="edit"></button></div></div>
+</aside>
+<article>
+<section id="start">
+<div class="kicker" data-tr="Bir işlem · İki karar" data-en="One transaction · Two calls"></div>
+<h1 data-tr="Kararı sen ver" data-en="Your call"></h1>
+<p data-tr="Saat 20.07. Elektronik alışverişi için 8.640 TL çekildi. Bu işlemi incelemeye alır mısın?" data-en="At 20:07, a card was charged TRY 8,640 for electronics. Would you flag this purchase?"></p>
+<div class="choices"></div><p id="startHint"></p>
+<button class="next" data-tr="Ya da kaydır, ipuçlarını gör" data-en="Or scroll to reveal the clues"></button>
+</section>
+<div id="steps"></div>
+<section id="end">
+<div class="speaker"><img class="avatar" src="data:image/jpeg;base64,__PORTRAIT__" alt="NAKI 01">
+<div class="kicker">NAKI 01</div></div>
+<h2 id="question"></h2>
+<p data-tr="Asıl işlem 98 puan aldı. Bu, dolandırıcılık kanıtı değil. İşlemi incelemeye alır mısın?" data-en="The original transaction scored 98. This does not prove fraud. Would you flag it for review?"></p>
+<div class="choices"></div>
+<div id="compare" hidden>
+  <div class="verdict">
+    <div><small data-tr="İlk karar" data-en="First call"></small><b id="firstCall"></b></div>
+    <span aria-hidden="true">→</span>
+    <div><small data-tr="Son karar" data-en="Final call"></small><b id="lastCall"></b></div>
+  </div>
+  <div aria-live="polite"><div id="feedback"></div><p id="why"></p></div>
+  <span id="reasonLabel" data-tr="Kararında ne etkili oldu? (İsteğe bağlı)" data-en="What influenced your call? (Optional)"></span>
+  <div id="reasons" role="group" aria-labelledby="reasonLabel"></div>
+</div>
+<div class="whatif">
+<h3 data-tr="Peki ya cihaz tanıdık olsaydı?" data-en="What if the device were familiar?"></h3>
+<button id="known" role="switch" aria-checked="false" class="switch"><span data-tr="Cihaz tanıdık" data-en="Familiar device"></span><i></i></button>
+<p id="outcome" aria-live="polite"></p>
+<p id="scenarioNote" style="font-size:14px;line-height:1.45"></p></div><div class="row"><a href="#desk" data-open-desk class="link" data-tr="İnceleme ekranına geç →" data-en="Continue to desk →"></a><button id="restart" data-tr="Hikâyeyi sıfırla ↑" data-en="Restart story ↑"></button></div>
+</section>
+</article></main>
+<script>
+const items=__TRANSACTIONS__;
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const purchase=items.find(x=>x.id==='TX–7446'), threshold=75;
+const amounts=[Math.min(30,Math.floor(purchase.price/300)),purchase.factors[1],(purchase.attempts-1)*6,purchase.factors[3]];
+const get=k=>{try{return localStorage.getItem('pk-'+k)}catch{}};
+const set=(k,v)=>{try{localStorage.setItem('pk-'+k,v)}catch{}};
+let en=get('lang')==='en',light=get('theme')==='light',choice=null,known=false,stage=0;
+let first=null, reason=null, revealed=false;
+const t=(tr,eng)=>en?eng:tr;
+const lines=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+$('#etch').innerHTML=lines(78,i=>`<ellipse cx="416" cy="153" rx="${48+i*.98}" ry="132" transform="rotate(${i*1.8} 416 153)"/>`);
+$('#wave').innerHTML=lines(51,i=>`<path d="M-20 ${198+i*1.42} C150 ${258-i*3.8} 166 ${20+i*4.8} 301 ${167+i*1.6} S488 ${345-i*3.1} 558 ${234-i*3.6}"/>`);
+const steps=[
+['Tutar','Amount','8.640 TL','TRY 8,640','Her 300 TL bir puan. Tutar en fazla 30 puan ekleyebilir.','Every full TRY 300 adds one point, up to 30.'],
+['Cihaz','Device','Yeni bir cihaz','A new device','Bu cihaz daha önce kullanılmamış. İlk kez görülen bir cihaz 25 puan ekler.','This device has never been used before. A new device adds 25 points.'],
+['Hareket','Activity','6 deneme','Six attempts','İlk denemeden sonraki beş denemenin her biri 6 puan ekledi. Toplam 83 oldu ve 75 puanlık alarm eşiği aşıldı.','Five retries added 6 points each. The score reached 83, crossing the alert threshold of 75.'],
+['Satıcı','Merchant','İlk alışveriş','First purchase','Bu satıcıdan ilk kez alışveriş yapıldı. Toplam 98 puan, kuralların toplamını gösterir. Dolandırıcılık olasılığını göstermez.','This is the first purchase from this merchant. The 98 points are a rule score, not a fraud probability.']
+];
+$('#steps').innerHTML=steps.map((r,i)=>`<section class="step"><div class="kicker"></div><div class="delta">+${amounts[i]}</div><h2></h2><p></p><button class="next"></button></section>`).join('');
+const scenes=all('section');
+function jump(i){
+ const scene=scenes[i];
+ scene.tabIndex=-1;scene.style.outline='none';
+ scene.focus({preventScroll:true});
+ scene.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+all('.next').forEach((b,i)=>b.onclick=()=>jump(i+1));
+const clues=[['Tutar','Amount'],['Yeni cihaz','New device'],['6 deneme','Six attempts'],['Yeni satıcı','New merchant'],['Birlikte etkileri','Combined effect']];
+const decisionLabel=x=>x===null?t('Atlandı','Skipped'):x?t('İncele','Flag'):t('Normal','Clear');
+function compareDecisions(){
+ const changed=first!==choice;
+ $('#compare').hidden=choice===null;
+ $('#firstCall').textContent=decisionLabel(first);
+ $('#lastCall').textContent=decisionLabel(choice);
+ $('#feedback').textContent=first===null?t('İlk kararı atladın.','You skipped the first call.'):
+   changed?t('Kararın değişti.','You changed your mind.'):t('İlk kararını korudun.','You kept your first call.');
+ const text=choice?t('İşlemi ek incelemeye ayırdın.','You flagged this transaction for review.'):t('Puan eşiği aşsa da işlemi normal olarak değerlendirdin.','You cleared the transaction despite the alert.');
+ $('#why').textContent=text+(reason===null?'':t(' Seçtiğin etken: ',' Your reason: ')+t(...clues[reason])+'.');
+ all('[data-reason]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.reason===reason));
+}
+function update(){
+ const finalScore=amounts.reduce((sum,n)=>sum+n,0)-(known?amounts[1]:0);
+ const points=stage===5?finalScore:amounts.slice(0,stage).reduce((a,b)=>a+b,0);
+ const alerts=items.filter(x=>(x.id===purchase.id?finalScore:x.score)>=threshold).length;
+ $('#status').textContent=!stage?t('Puan gizli','Score hidden'):points>=threshold?t('Alarm · Kural puanı','Alert · Rule score'):t('Eşik altında','Below threshold');
+ $('#score').textContent=stage?points+' / 100':'—';
+ $('.track i').style.width=points+'%';
+ $('#hint').textContent=!stage?t('Önce sen karar ver','Make your call first'):t('Alarm eşiği · 75','Alert threshold · 75');
+ $('#edit').textContent=choice!==null?t('Son karar · ','Final · ')+decisionLabel(choice):first!==null?t('İlk karar · ','First · ')+decisionLabel(first):'';
+ $('#startHint').textContent=first!==null?t('İlk kararın kaydedildi. Son kararı ipuçlarından sonra verebilirsin.','First call recorded. Make your final call after the clues.'):revealed?t('İpuçlarını gördün. İlk karar için hikâyeyi sıfırla.','You have seen the clues. Restart to make a first call.'):'';
+ compareDecisions();
+ $('#known').setAttribute('aria-checked',known);
+ $('#outcome').textContent=(known?'98 − 25 = 73':'98')+t(' puan · ',' points · ')+(known?t('Eşik altında','Below threshold'):t('Alarm','Alert'))+t('. 30 işlemde ','. ')+alerts+t(' alarm.',' alerts in 30 transactions.');
+ const note = document.getElementById('scenarioNote');
+ if(note) note.textContent=t('Cihaz seçimi yalnızca bu örneği değiştirir. Listeye sadece son kararın aktarılır.','The device switch only changes this example. Only your final call carries over to the list.');
+ all('#start [data-pick]').forEach(b=>{b.disabled=first!==null||revealed;b.setAttribute('aria-pressed',first===+b.dataset.pick)});
+ all('#end [data-pick]').forEach(b=>b.setAttribute('aria-pressed',choice===+b.dataset.pick));
+}
+function localize(){
+ document.documentElement.lang=en?'en':'tr';
+ document.documentElement.classList.toggle('light',light);
+ document.title=t('Kararı sen ver','Your call')+' · NAKI';
+ all('[data-tr]').forEach(e=>e.textContent=t(e.dataset.tr,e.dataset.en));
+ $('#price').textContent=t('8.640 TL','TRY 8,640');
+ $('#lang').textContent=en?'TR':'EN';
+ $('#theme').textContent=light?t('Koyu','Dark'):t('Açık','Light');
+ $('#question').textContent=t('Son kararın ne?', 'What’s your final call?');
+ $('#reasons').replaceChildren(...clues.map((pair,i)=>{
+   const b=document.createElement('button'); b.textContent=t(...pair); b.dataset.reason=i;
+   b.onclick=()=>{reason=reason===i?null:i;compareDecisions()};return b;
+ }));
+ all('.choices').forEach((box,i)=>{
+ box.innerHTML=`<button data-pick="0">${t('Normal','Clear')}</button><button data-pick="1">${t('İncelemeye al','Flag for review')}</button>`;
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(i===0){if(first!==null||revealed)return;first=+b.dataset.pick;update();jump(1);return}
+ if(choice!==+b.dataset.pick)reason=null;
+ choice=+b.dataset.pick;update();
+ $('#compare').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ });
+ });
+ all('.step').forEach((e,i)=>{
+ const r=steps[i];
+ e.querySelector('.kicker').textContent='0'+(i+1)+' / 04   ·   '+t(r[0],r[1]);
+ e.querySelector('h2').textContent=t(r[2],r[3]);
+ e.querySelector('p').textContent=t(r[4],r[5]);
+ e.querySelector('button').textContent=i===3?t('Son kararını ver','Make your final call'):t('Sonraki ipucu','Next clue');
+ });
+ update();
+}
+function locate(){
+ const pin=$('aside').getBoundingClientRect();
+ const top=matchMedia('(max-width:760px)').matches?pin.bottom:$('header').getBoundingClientRect().bottom;
+ const trigger=top+(innerHeight-top)*.54;
+ let n=0;
+ scenes.forEach((e,i)=>{if(e.getBoundingClientRect().top<=trigger)n=i});
+ if(n!==stage){stage=n;if(n>0)revealed=true;update()}
+}
+$('#edit').onclick=()=>jump(5);
+$('#restart').onclick=()=>{known=false;first=choice=reason=null;revealed=false;stage=0;window.scrollTo({top:0,behavior:'instant'});update();jump(0)};
+$('#known').onclick=()=>{known=!known;update()};
+$('#lang').onclick=()=>{en=!en;set('lang',en?'en':'tr');localize();locate()};
+$('#theme').onclick=()=>{light=!light;set('theme',light?'light':'dark');localize()};
+addEventListener('scroll',locate,{passive:true});
+addEventListener('resize',locate);
+localize();locate();
+
+all('[data-open-desk]').forEach(link=>link.onclick=e=>{
+  e.preventDefault();
+  parent.postMessage({kind:'openDesk',choice,lang:en?'en':'tr',light},'*');
+});
+window.addEventListener('message',e=>{
+  if(e.source!==parent||e.data?.kind!=='syncStory')return;
+  const v=e.data;
+  en=v.lang==='en';light=!!v.light;if(choice!==v.choice)reason=null;choice=v.choice;if(choice!==null)revealed=true;
+  localize();locate();
+});
+</script></body></html>

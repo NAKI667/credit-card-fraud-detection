@@ -1,0 +1,410 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kart · NAKI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);--bg:#080809;--ink:#f6f5f8;--mut:#a29fa9;--line:#29282e;--soft:#151419;--v:#b496ff;--tint:#201636;--brand:#6d28d9;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+body.light{--bg:#fafafa;--ink:#161419;--mut:#696670;--line:#dedde3;--soft:#eeeef1;--v:#6d28d9;--tint:#eee7fc}
+button{cursor:pointer;font:inherit;color:inherit;border:none;background:none;padding:0;border-radius:8px}
+button:hover{color:var(--v);background:var(--soft)}
+:focus-visible{outline:2px solid var(--v);outline-offset:2px}
+header,nav,.row,.actions,.identity,.summary{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{height:58px;padding:0 4%;border-bottom:1px solid var(--line);gap:8px}
+nav{gap:3px}
+header button{padding:7px 14px;color:var(--mut);font-weight:550;font-size:13px}
+button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+header nav:first-child button[aria-pressed=true]{box-shadow:inset 0 -2px var(--brand)}
+#theme{display:grid;place-items:center}
+svg{display:block}
+main{max-width:1200px;padding:0 36px;margin:auto}
+.identity{gap:10px;color:var(--mut);font-size:13px;margin:32px 0 18px}
+.identity strong{color:var(--ink);font-size:15px}
+.identity small{margin-left:auto}
+.hero{margin-bottom:25px;align-items:end}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,4vw,52px);line-height:1.1;letter-spacing:-.05em;font-weight:600}
+h2{font-size:25px;letter-spacing:-.03em;font-weight:600}
+small,.label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--mut)}
+.mut,p{color:var(--mut)}
+.violet{color:var(--v)}
+.outline,.primary{padding:11px 17px;font-weight:600;border:1px solid var(--line);border-radius:10px}
+.primary,.primary:hover{background:var(--brand);border-color:transparent;color:white}
+.primary:hover{filter:brightness(1.17)}
+.split{display:grid;grid-template-columns:1.85fr 1fr;border-block:1px solid var(--line)}
+.list{padding:10px 27px 10px 0}
+.entry{width:100%;display:grid;grid-template-columns:40px 1.5fr .8fr 1fr .75fr;text-align:left;align-items:center;height:47px;padding:0 12px;gap:8px;border-bottom:1px solid var(--line);border-radius:0}
+.entry:last-child{border:none}
+.entry>:nth-last-child(-n+2){text-align:right}
+.entry[aria-pressed=true]{background:var(--tint);box-shadow:inset 3px 0 var(--brand);border-color:transparent}
+.entry b{font-weight:550}
+.entry em{font-style:normal;font-size:12px;color:var(--mut)}
+.score{display:flex;align-items:center;justify-content:end;gap:9px;color:var(--v);font-weight:600}
+.score i{height:4px;width:34px;border-radius:5px;background:var(--line);overflow:hidden}
+.score i:after{content:"";display:block;width:var(--w);background:var(--v);height:100%}
+aside{border-left:1px solid var(--line);padding:28px 0 26px 32px}
+.print{position:relative;overflow:hidden;height:136px;margin:10px 0}
+.print svg{width:100%;height:100%;color:var(--v)}
+.print strong{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:36px;letter-spacing:-.04em}
+.amount{font-size:34px;letter-spacing:-.045em;font-weight:550}
+.facts .row{padding:10px 0;border-bottom:1px solid var(--line);gap:12px}
+.facts b{font-weight:500;text-align:right}
+.actions{gap:10px;margin-top:23px}
+.actions button{flex:1}
+.summary{gap:24px}
+.summary strong{font-size:31px;letter-spacing:-.04em}
+.summary span{display:block;color:var(--mut);font-size:13px}
+.chart{height:310px;position:relative;margin:25px 0 44px;touch-action:none;cursor:ns-resize;user-select:none}
+.chart svg{width:100%;height:100%;overflow:visible}
+.threshold{position:absolute;left:0;right:0;height:2px;background:var(--brand);touch-action:none}
+.threshold span{position:absolute;right:0;top:-17px;padding:7px 13px;border-radius:18px;background:var(--brand);color:white;font-weight:600}
+.threshold:after{content:'';position:absolute;inset:-4px 0}
+.chart text{font:12px "Segoe UI",sans-serif;fill:var(--mut)}
+.chart circle{cursor:pointer}
+.chart circle:hover{stroke:var(--ink);stroke-width:3}
+.info{border-top:1px solid var(--line);padding-top:20px;gap:20px;flex-wrap:wrap}
+.info p{margin-top:4px}
+.info .actions{margin:0}
+.progress{height:3px;background:var(--line);margin:0 0 34px}
+.progress div{height:100%;background:var(--brand)}
+.flow{max-width:940px;margin:0 auto}
+.review{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.ticket{background:#efecf6;color:#18151e;padding:28px 30px 20px;border-radius:18px;position:relative;overflow:hidden}
+.ticket small{color:#635c70}
+.ticket .amount{font-size:clamp(38px,4vw,56px)}
+.ticket svg{width:100%;height:138px;margin:12px 0}
+.tear{border-top:2px dashed #b8b2c2;margin:22px -30px;position:relative}
+.tear:before,.tear:after{content:'';position:absolute;top:-13px;border-radius:50%;background:var(--bg);width:26px;height:26px;left:-13px}
+.tear:after{left:auto;right:-13px}
+.code{height:32px;background:repeating-linear-gradient(90deg,#19151e 0 2px,transparent 2px 4px,#19151e 4px 5px,transparent 5px 9px,#19151e 9px 13px,transparent 13px 16px,#19151e 16px 17px,transparent 17px 19px)}
+.big{font-size:76px;font-weight:550;line-height:1.2;letter-spacing:-.065em}
+.big span{font-size:22px;color:var(--mut);letter-spacing:0}
+.review p{margin:8px 0 22px}
+.skip{margin:20px auto 0;display:block;color:var(--mut);padding:6px 10px}
+.done{text-align:center;padding:80px 0}
+.done p{margin:18px}
+@media(max-width:850px){main{padding:0 18px}
+.split,.review{grid-template-columns:1fr}
+.list{padding:0;max-height:258px;overflow:auto}
+.list .label{position:sticky;top:0;background:var(--bg)}
+aside{border:0;border-top:1px solid var(--line);padding:18px 0 28px}
+.print{float:right;width:120px;height:82px;margin:0}
+.print strong{font-size:23px}
+.facts{clear:both}
+.entry{grid-template-columns:26px 1.4fr .7fr 1fr .6fr;gap:5px;padding:0 6px;font-size:13px;height:42px}
+.entry.label{font-size:10px}
+.score i{display:none}
+.review{gap:20px;padding-bottom:24px}
+.ticket{padding:18px 22px}
+.ticket svg{height:78px;margin:3px 0}
+.tear{margin:15px -22px}
+.code{height:20px}
+.big{font-size:50px}
+.flow{max-width:500px}
+.progress{margin-bottom:20px}
+.identity{margin:22px 0 14px}
+.hero{margin-bottom:18px}
+.chart{height:250px}
+.info{gap:14px}
+.summary{gap:16px}
+.summary strong{font-size:24px}
+.review p{margin:6px 0 10px}
+}
+@media(max-width:600px){header{padding:0 9px;height:50px}
+header button{padding:7px;font-size:12px}
+.identity{font-size:12px}
+.identity small{font-size:9px}
+.entry{grid-template-columns:22px 1fr 84px 32px}
+.entry>:nth-child(3){display:none}
+.hero .outline{font-size:12px;padding:8px}
+.hero{flex-wrap:wrap;gap:12px}
+.summary{width:100%;justify-content:space-between}
+.summary span{font-size:12px}
+.info .actions{width:100%;padding-bottom:22px}
+.actions button{padding:11px 6px}
+.amount{font-size:28px}
+.hero h1{font-size:29px}
+.chart{height:225px}
+.ticket .amount{font-size:34px}
+h2{font-size:22px}
+}
+header nav:first-child button[aria-pressed=true]{background:var(--tint);color:var(--v)}
+.chart{margin-inline:6px}
+.threshold{pointer-events:none}
+.threshold span{pointer-events:auto}
+.reasons .facts{display:flex;gap:20px;flex-wrap:wrap}
+.reasons .row{border:0;font-size:13px}
+.facts b{color:var(--v)}
+.list{position:relative;max-height:590px;overflow:auto}
+.list .label{position:sticky;top:0;background:var(--bg)}
+.info .primary{min-width:150px}
+#lower{margin-top:15px}
+.ticket{box-shadow:0 16px 45px #0001}
+@media(max-width:850px){.list{max-height:260px}
+.reasons .facts{gap:0 15px}
+.reasons .row{padding:3px 0}
+.review .facts .row{padding:5px 0}
+.identity small{letter-spacing:.03em}
+}
+@media(max-width:600px){.info .actions{padding-bottom:3px}
+.info{gap:10px}
+.info .outline{padding:8px}
+.reasons{padding:10px 0 18px}
+.chart text{font-size:10px}
+.chart{margin-inline:2px}
+.ticket svg{height:60px}
+.ticket .tear{margin-block:10px}
+.ticket .code{height:15px}
+.review{gap:14px}
+.flow .progress{margin-bottom:13px}
+.review .actions{margin-top:12px}
+.skip{margin-top:8px}
+}
+@media(min-width:851px) and (max-height:850px){
+aside{padding-block:18px}
+.print{height:98px;margin:4px 0}
+aside .facts .row{padding-block:7px}
+aside .actions{margin-top:15px}
+.list{max-height:540px}
+}
+#storyFrame{display:block;width:100%;height:100vh;height:100dvh;border:0;background:#080809}
+[hidden]{display:none!important}
+#storyBack{color:var(--v);white-space:nowrap}
+@media(max-width:420px){header button{padding-inline:5px}header{gap:0;padding-inline:6px}}
+#method{color:var(--v);margin-left:auto;font-weight:600;font-size:13px;padding:7px 0}
+.identity small{margin-left:0}
+#technical{background:var(--bg);color:var(--ink);width:min(590px,94vw);max-height:88dvh;padding:clamp(18px,4vw,36px);border:1px solid var(--line);border-radius:22px}
+#technical::backdrop{background:#05040bb8;backdrop-filter:blur(5px)}
+#technical h2{font-size:26px;margin:0}
+#technical h3{font-size:17px;margin:22px 0 7px}
+#technical p{font-size:15px;line-height:1.5;margin:6px 0;color:var(--mut)}
+#technical input{accent-color:var(--brand);width:100%;margin:15px 0}
+#technical output{color:var(--v);font-size:16px;font-weight:600;display:block}
+#technical button{font-size:22px;padding:5px 11px}
+#technical label{font-size:15px;display:block;margin-top:20px}
+#technical .example{border-block:1px solid var(--line);margin:18px 0;padding-bottom:14px}
+@media(max-width:570px){.identity{flex-wrap:wrap;gap:5px 8px}.identity small{order:4;flex-basis:100%}#method{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+ #desk:not([hidden]),#storyFrame:not([hidden]){animation:reveal .3s ease-out}
+ @keyframes reveal{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+</style>
+<body><iframe id="storyFrame" title="Kararı sen ver" srcdoc="__STORY__"></iframe><div id="desk" hidden><header><nav><button id="storyBack"></button><button data-view="B"></button><button data-view="C"></button><button data-view="A"></button></nav><nav><button id="theme"></button><button id="lang"></button></nav></header><main></main></div>
+<dialog id="technical" aria-labelledby="methodTitle"></dialog>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),buttons=[...document.querySelectorAll('[data-view]')];
+
+function get(k){try{return localStorage.getItem('pk-'+k)}catch{}}
+
+function set(k,v){try{localStorage.setItem('pk-'+k,v)}catch{}}
+let en=get('lang')==='en',light=get('theme')==='light',view,selected=0,limit=75,filter=false,index=0;
+const t=(a,b)=>en?b:a,pad=n=>String(n).padStart(2,'0'),money=n=>new Intl.NumberFormat(en?'en-US':'tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(n);
+const labels=[['Elektronik','Electronics'],['Seyahat','Travel'],['Market','Groceries'],['Giyim','Clothing'],['Oyun','Gaming'],['Mobilya','Furniture'],['Ulaşım','Transport'],['Kitap','Books'],['Spor','Sports'],['Müzik','Music']];
+const items=__TRANSACTIONS__;
+let queue=[];
+const nameOf=d=>t(...labels[d.category]),channel=d=>d.category%3===2?t('Temassız','Contactless'):t('Çevrim içi','Online'),status=d=>d.flag===1?t('İşaretlendi','Flagged'):d.flag===0?t('Normal','Cleared'):t('Bekliyor','Pending');
+const svg=(body,box='0 0 24 24')=>'<svg aria-hidden="true" width="20" height="20" viewBox="'+box+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+body+'</svg>';
+const logo=svg('<path d="M2 15 8 5h5L7 15zM10 19 16 9h5l-6 10z" fill="currentColor" stroke="none"/>');
+const facts=rows=>'<div class="facts">'+rows.map(([k,v])=>`<div class="row"><span class="mut">${k}</span><b>${v}</b></div>`).join('')+'</div>';
+const actions=d=>`<div class="actions">
+  <button class="outline" data-mark="0" data-id="${d.i}">${t('Normal','Clear')}</button>
+  <button class="primary" data-mark="1" data-id="${d.i}">${t('İşaretle','Flag')}</button></div>`;
+
+function print(d){let lines='';for(let j=0;j<21;j++){let pts=[];for(let k=0;k<101;k++){let a=k*Math.PI/50,r=1+j*.058*(1+.14*Math.cos(4*a+d.i)+.16*Math.sin(3*a+j*.09));pts.push((160+55*r*Math.cos(a)).toFixed(1)+','+(70+31*r*Math.sin(a)).toFixed(1))}lines+='<polygon stroke-width=".75" opacity="'+(1-j*.036)+'" points="'+pts.join(' ')+'"/>'}return `<div class="print">${svg(lines,'0 0 320 140')}<strong>${d.score}</strong></div>`}
+
+function factors(d){
+const reasons=[t('Tutar','Amount'),t('Yeni cihaz','New device'),t(d.attempts+' deneme',d.attempts+' attempts'),t('Yeni satıcı','New merchant')];
+return facts(d.factors.flatMap((value,i)=>value?[[reasons[i], '+'+value]]:[]))}
+
+function list(){
+let rows=queue.filter(d=>!filter||d.flag==null),d=rows.find(d=>d.i===selected)||rows[0];
+if(d)selected=d.i;
+return `<div class="row hero"><h1>${t('Risk sıralaması','Risk ranking')}</h1>
+  <button id="filter" class="outline" aria-pressed="${filter}">${filter?t('Tümünü göster','Show all'):t('Bekleyenler','Pending')} · ${filter?queue.length:rows.filter(d=>d.flag==null).length}</button></div>
+<div class="split">
+  <div class="list">
+  <div class="entry label"><span>#</span><span>${t('İşlem','Category')}</span><span>${t('Saat','Time')}</span><span>${t('Tutar','Amount')}</span><span>${t('Risk','Risk')}</span></div>${rows.map(q=>`<button class="entry" data-row="${q.i}" data-tx="${q.id}" data-status="${q.flag??'pending'}" aria-pressed="${q===d}"><em>${pad(q.i+1)}</em><b>${nameOf(q)} ${q.flag==null?'':q.flag?'⚑':'✓'}</b><em>${q.time}</em><span>${money(q.price)}</span><span class="score"><i style="--w:${q.score}%"></i>${q.score}</span></button>`).join('')}</div>
+<aside>${d?`<div class="row"><small>${d.id}</small><span class="violet">${status(d)}</span></div>${print(d)}<h2>${nameOf(d)}</h2>
+  <div class="amount">${money(d.price)}</div>${facts([[t('Saat','Time'),d.time],[t('Kanal','Channel'),channel(d)],[t('Risk puanı','Risk score'),d.score+' / 100']])}${factors(d)}${actions(d)}`:queue.length?t('Bekleyen işlem yok.','No pending transactions.'):empty()}</aside></div>`}
+
+function empty(){return `<p>${t('Bu eşikte alarm yok.','No alerts at this threshold.')}</p>
+  ${items[0].flag==null?'':'<p>'+t('98 puanlık işlem eşiğin altında. Kararın korunuyor.','The 98-point transaction is below the threshold. Your decision is preserved.')+'</p>'}
+  <button class="outline" id="lower">${t('Eşiği 75 yap','Set threshold to 75')}</button>`}
+
+function graph(){
+let count=queue.length,d=items[selected];
+return `<div class="row hero"><h1>${t('Alarm eşiği','Alert threshold')}</h1>
+  <div class="summary"><div><strong>${items.length}</strong><span>${t('İşlem','Transactions')}</span></div><div><strong class="violet" id="count" aria-live="polite">${count}</strong><span>${t('Alarm','Alerts')}</span></div><div><strong id="level">${limit}</strong><span>${t('Eşik','Threshold')}</span></div></div></div>
+<div class="row"><small>${t('Risk puanı','Risk score')}</small><p>${t('Eşiği sürükle','Drag threshold')} ↕</p></div>
+  <div class="chart"><svg width="100%" height="100%">
+${[0,25,50,75,100].map(n=>`<line x1="0" x2="100%" y1="${100-n}%" y2="${100-n}%" stroke="var(--line)"/>`).join('')}
+${[0,1,2,3,4,5,6].map(n=>`<text x="${n/6*100}%" y="100%" dy="22" text-anchor="${n===0?'start':n===6?'end':'middle'}">${pad((18+n)%24)}:00</text>`).join('')}
+${items.map(q=>`<g data-score="${q.score}" color="${q.score>=limit?'var(--v)':'var(--mut)'}"><line x1="${q.x*100}%" x2="${q.x*100}%" y1="${100-q.score}%" y2="100%" stroke="currentColor" stroke-width="2" opacity=".33"/><circle data-point="${q.i}" cx="${q.x*100}%" cy="${100-q.score}%" r="${q===d?7:4}" fill="currentColor" stroke="${q===d?'var(--ink)':'none'}" stroke-width="2"><title>${q.time} · ${nameOf(q)} · ${q.score}</title></circle></g>`).join('')}</svg>
+<div class="threshold" role="slider" tabindex="0" aria-label="${t('Alarm eşiği','Alert threshold')}" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${limit}" style="top:${100-limit}%"><span>↕ &nbsp;${limit}</span></div></div>
+<div id="summary">${detail()}</div>`}
+
+function detail(){let d=items[selected];
+return queue.length?`<div class="row info" data-tx="${d.id}"><div><h2>${nameOf(d)} · ${money(d.price)}</h2><p>${d.time} &nbsp; / &nbsp; ${d.id} · ${status(d)}</p></div>
+  <button class="outline" id="nextPoint" aria-label="${t('Sonraki alarm','Next alert')}">${t('Risk','Risk')} ${d.score} &nbsp; →</button>${reviewButton(d)}</div>
+  <div class="reasons">${factors(d)}</div>`:empty()}
+
+function reviewButton(d){
+return `<div class="actions">
+  <button id="review" class="primary">${d.flag!=null?t('Kararı düzenle','Edit decision'):t('İncele','Review')+' · '+queue.filter(q=>q.flag==null).length} →</button></div>`}
+// Only rebuild the filtered array. Decisions stay on the original transaction objects.
+
+function sync(){
+queue=items.filter(q=>q.score>=limit);
+if(selected>=queue.length)selected=0;
+if(index>=queue.length)index=0;
+}
+
+function wire(){
+let chart=$('.chart'),bar=$('.threshold');
+
+function change(n){limit=Math.max(0,Math.min(100,Math.round(n)));
+bar.style.top=100-limit+'%';
+bar.setAttribute('aria-valuenow',limit);
+bar.firstChild.textContent='↕  '+limit;
+$('#level').textContent=limit;
+sync();
+$('#count').textContent=queue.length;
+$('#summary').innerHTML=detail();
+document.querySelectorAll('[data-point]').forEach(c=>{
+let active=+c.dataset.point<queue.length,chosen=active&&+c.dataset.point===selected;
+c.setAttribute('r',chosen?7:4);
+c.setAttribute('stroke',chosen?'var(--ink)':'none');
+c.style.pointerEvents=active?'auto':'none';
+c.parentElement.style.opacity=active?1:.22;
+});
+document.querySelectorAll('[data-score]').forEach(g=>g.setAttribute('color',+g.dataset.score>=limit?'var(--v)':'var(--mut)'))}
+change(limit);
+
+function drag(e){let r=chart.getBoundingClientRect();
+change(100*(r.bottom-e.clientY)/r.height)}
+chart.onpointerdown=e=>{
+if(e.target.closest('[data-point]'))return;
+moving=true;
+chart.setPointerCapture(e.pointerId);drag(e)
+};
+let moving=false;
+chart.onlostpointercapture=()=>moving=false;
+chart.onpointermove=e=>{if(moving&&chart.hasPointerCapture(e.pointerId))drag(e)};
+bar.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();
+change(limit+(['ArrowUp','ArrowRight'].includes(e.key)?1:-1))}}}
+
+function ticket(d){return `<div class="ticket" data-tx="${d.id}">
+  <div class="row"><small>${d.id}</small><small>${d.time}</small></div>
+${svg('<g stroke="#6d28d9" stroke-width="1.2" transform="translate(155 71) rotate(-16) skewX(16)">'+Array.from({length:8},(_,i)=>'<rect x="-84" y="'+(-28-i*3)+'" width="168" height="83" rx="10" fill="'+(i===7?'#6d28d9':'#efecf6')+'"/>').join('')+'<g stroke="#efe7ff"><rect x="-64" y="-29" width="25" height="18" rx="4"/><path d="M-64-20h25M-52-29v18M-63 13h36m8 0h16m8 0h16"/>'+Array.from({length:8},(_,i)=>'<path d="M'+(21+i*6)+' -49q-45 32 4 83"/>').join('')+'</g></g>','0 0 310 148')}
+<h2>${nameOf(d)}</h2>
+  <div class="amount">${money(d.price)}</div>
+  <div class="row"><small>${channel(d)}</small><small>#${pad(d.i+1)}</small></div>
+  <div class="tear"></div>
+  <div class="code"></div></div>`}
+
+function flow(){
+if(!queue.length)return '<div class="done">'+empty()+'</div>';
+const done=queue.filter(q=>q.flag!=null).length;
+let d=queue[index];
+if(d.flag!=null&&done<queue.length)d=queue.find(q=>q.flag==null);
+selected=index=d.i;
+return `<div class="flow">
+  <div class="row hero"><h1>${t('İşlem inceleme','Transaction review')}</h1><span class="mut">${done} / ${queue.length}</span></div>
+  <div class="progress"><div style="width:${done*100/queue.length}%"></div></div>${done===queue.length?`<div class="done"><h2>${t('İnceleme tamamlandı','Review complete')}</h2><p>${t('İşaretlenen','Flagged')} · ${queue.filter(q=>q.flag).length}</p>
+  <button class="primary" id="reset">${t('Bu kuyruğu sıfırla','Reset this queue')}</button></div>`:`<div class="review">${ticket(d)}<section><small>${t('Risk puanı','Risk score')}</small>
+  <div class="big violet">${d.score}<span> / 100</span></div><p>${t('Bu işlemi ek incelemeye alır mısın?','Flag this transaction for further review?')}</p>${factors(d)}${actions(d)}${done<queue.length-1?`<button class="skip" id="skip">${t('Şimdilik geç','Skip for now')} →</button>`:''}</section></div>`}</div>`}
+
+function openMethod(){
+ const modal=$('#technical');
+ modal.innerHTML=`<div class="row"><h2 id="methodTitle">${t('Puan nasıl hesaplanıyor?','How is the score calculated?')}</h2>
+ <button aria-label="${t('Kapat','Close')}" id="dismiss">×</button></div>
+ <h3>${t('Bu ekranda · 30 sentetik işlem','This demo · 30 synthetic transactions')}</h3>
+ <p>${t('Tutar, cihaz, deneme sayısı ve satıcı için kural puanlarını topluyoruz. 98 puan, %98 dolandırıcılık olasılığı anlamına gelmez.','We add rule points for amount, device, attempts and merchant. A score of 98 does not mean a 98% probability of fraud.')}</p>
+ <div class="example">
+ <label for="capacity">${t('Bugün kaç işlemi inceleyebilirsin?','How many transactions can you review today?')} <b id="budget"></b></label>
+ <input id="capacity" type="range" min="1" max="${items.length}" value="3">
+ <output id="capacityResult" for="capacity" aria-live="polite"></output><p id="boundary"></p></div>
+ <h3>${t('Ayrı Python deneyi · Makine öğrenmesi','Separate Python experiment · Machine learning')}</h3>
+ <p>${t('Deneyde lojistik regresyon, karar ağacı ve rastgele orman işlemleri sıralıyor. İlk 100 alarmda kaç doğrulanmış vaka yakalandığı ölçülüyor. Demo bu modelleri çalıştırmaz.','The experiment ranks transactions with logistic regression, a decision tree and a random forest. It measures confirmed cases in the top 100 alerts. The demo does not run these models.')}</p>
+ <p>${t('Önceki test dönemi tekrar incelendi. Bu sonuçlar keşif amaçlı. Bağımsız ölçüm için daha önce görülmemiş yeni bir dönem gerekiyor.','The original test period was revisited. Those results are exploratory. Independent evaluation requires a new, unseen period.')}</p>`;
+ const slider=$('#capacity');
+ function simulate(){
+   const k=Number(slider.value), cutoff=items[k-1].score;
+   const total=items.filter(d=>d.score>=cutoff).length;
+   $('#budget').textContent=k;
+   $('#capacityResult').textContent=t('İlk '+k+' işlem · '+cutoff+' puan ve üstü: '+total+' işlem','Top '+k+' · Score ≥ '+cutoff+': '+total+' transactions');
+   $('#boundary').textContent=total>k?t('Sınırda eşit puan var. Kapasite dolduğunda önceki işlem seçilir. Eşik ise eşit puanlıların hepsini alır.','There is a tie at the cutoff. The earlier transaction wins the last slot. A threshold includes every tie.'):t('Bu noktada iki yöntem aynı işlemleri seçiyor. Bu deneme ana eşiğini değiştirmez.','Both methods select the same transactions here. This example does not change your threshold.');
+ }
+ slider.oninput=simulate;simulate();
+ $('#dismiss').onclick=()=>modal.close();
+ modal.showModal();
+}
+function render(){
+sync();
+view=['#A','#C'].includes(location.hash)?location.hash.slice(1):'B';
+document.body.classList.toggle('light',light);
+document.documentElement.lang=en?'en':'tr';
+$('#storyBack').textContent=t('← Hikâye','← Story');
+document.title=t('Kart','Card')+' · NAKI';
+buttons.forEach((b,i)=>{b.textContent=t(...[['Eşik','Threshold'],['İncele','Review'],['Liste','List']][i]);b.setAttribute('aria-pressed',b.dataset.view===view)});
+$('#lang').textContent=en?'TR':'EN';
+$('#theme').setAttribute('aria-label',t('Temayı değiştir','Switch theme'));
+$('#theme').innerHTML=light?svg('<path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>'):svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>');
+let scroll=$('.list')?.scrollTop||0;
+main.innerHTML=`<div class="identity"><span class="violet">${logo}</span><strong>NAKI</strong> / ${t('Kart','Card')}<small>${t('Sentetik · Kural puanı','Synthetic · Rule score')}</small><button id="method" aria-haspopup="dialog">${t('Puan ve model','Score and model')} ↗</button></div>`+({A:list,B:graph,C:flow}[view])();
+$('#method').onclick=openMethod;
+if(view==='B')wire();
+if(view==='A'){
+const pane=$('.list'),row=$('.entry[aria-pressed=true]');
+pane.scrollTop=scroll;
+if(row&&(row.offsetTop<scroll+35||row.offsetTop+row.offsetHeight>scroll+pane.clientHeight))
+pane.scrollTop=row.offsetTop-45;
+}}
+buttons.forEach(b=>b.onclick=()=>{
+  if(b.dataset.view==='C')index=selected;
+  location.hash=b.dataset.view;
+});
+window.onhashchange=render;
+$('#theme').onclick=()=>{light=!light;set('theme',light?'light':'dark');
+render()};
+$('#lang').onclick=()=>{en=!en;set('lang',en?'en':'tr');
+render()};
+main.onclick=e=>{let b=e.target.closest('button,[data-point]');
+if(!b)return;
+let v=b.dataset;
+if(v.row!=null)selected=+v.row;
+if(v.point!=null&&+v.point<queue.length)selected=+v.point;
+if(b.id==='nextPoint')selected=(selected+1)%queue.length;
+if(b.id==='lower')limit=75;
+if(b.id==='review'){
+if(items[selected].flag!=null){filter=false;
+location.hash='A';return}
+index=selected;
+location.hash='C';return}
+if(b.id==='filter')filter=!filter;
+if(v.mark!=null){items[+v.id].flag=+v.mark;
+selected=+v.id;}
+if(b.id==='reset'){queue.forEach(q=>delete q.flag);
+selected=index=0;filter=false}
+if(b.id==='skip'||(view==='C'&&v.mark!=null)){
+  for(let k=1;k<=queue.length;k++){
+    const n=(index+k)%queue.length;
+    if(queue[n].flag==null){index=n;break}
+  }
+}
+render()};
+render();
+
+const focusCase=items.find(d=>d.id==='TX–7446');
+window.kartBridge={
+ enter(data){
+   en=data.lang==='en';light=!!data.light;
+   set('lang',data.lang);set('theme',light?'light':'dark');
+   if(focusCase && (data.choice===0||data.choice===1)){
+     focusCase.flag=data.choice;
+     if(focusCase.score>=limit){selected=index=focusCase.i;filter=false;}
+   }
+   render();
+ },
+ current(){return {choice:focusCase?.flag??null,lang:en?'en':'tr',light}}
+};
+</script>
+<script>__BRIDGE__</script></body></html>

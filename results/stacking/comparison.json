@@ -1,0 +1,156 @@
+{
+  "selection_sha256": "117ed2a248bf0aff75b1e4600ecbf50ed82b348434fe5e7f2a34aa5b0130ef90",
+  "block_role": "previously measured; comparison only",
+  "selected_candidate": "stack_queue_plus_prior",
+  "test": {
+    "rows": 28376,
+    "frauds": 22,
+    "start_seconds": 157631.0,
+    "end_seconds": 172792.0
+  },
+  "weights": {
+    "stack_queue": {
+      "raw_map_plus_control": 0.0,
+      "forest_signature": 0.255670000676571,
+      "uniform": 0.21055800553540432,
+      "density_16_c4_tree25": 0.4311181902078524
+    }
+  },
+  "metrics": {
+    "stack_queue_plus_prior": {
+      "average_precision": 0.7312011488362241,
+      "k": 100,
+      "hits": 16,
+      "false_alerts": 84,
+      "missed_frauds": 6,
+      "precision": 0.16,
+      "recall": 0.7272727272727273,
+      "boundary_tie_size": 1,
+      "boundary_tie_slots": 1,
+      "hits_min_with_ties": 16,
+      "hits_max_with_ties": 16,
+      "hits_expected_with_random_ties": 16.0,
+      "retrospective_capacity_for_90_percent": {
+        "k": 1513,
+        "hits": 20,
+        "false_alerts": 1493,
+        "missed_frauds": 2,
+        "precision": 0.013218770654329148,
+        "recall": 0.9090909090909091,
+        "boundary_tie_size": 1,
+        "boundary_tie_slots": 1,
+        "hits_min_with_ties": 20,
+        "hits_max_with_ties": 20,
+        "hits_expected_with_random_ties": 20.0
+      }
+    },
+    "raw_map_plus_control": {
+      "average_precision": 0.7179520909672147,
+      "k": 100,
+      "hits": 16,
+      "false_alerts": 84,
+      "missed_frauds": 6,
+      "precision": 0.16,
+      "recall": 0.7272727272727273,
+      "boundary_tie_size": 1,
+      "boundary_tie_slots": 1,
+      "hits_min_with_ties": 16,
+      "hits_max_with_ties": 16,
+      "hits_expected_with_random_ties": 16.0,
+      "retrospective_capacity_for_90_percent": {
+        "k": 1409,
+        "hits": 20,
+        "false_alerts": 1389,
+        "missed_frauds": 2,
+        "precision": 0.014194464158977998,
+        "recall": 0.9090909090909091,
+        "boundary_tie_size": 1,
+        "boundary_tie_slots": 1,
+        "hits_min_with_ties": 20,
+        "hits_max_with_ties": 20,
+        "hits_expected_with_random_ties": 20.0
+      }
+    },
+    "forest_signature": {
+      "average_precision": 0.7220721960871003,
+      "k": 100,
+      "hits": 16,
+      "false_alerts": 84,
+      "missed_frauds": 6,
+      "precision": 0.16,
+      "recall": 0.7272727272727273,
+      "boundary_tie_size": 1,
+      "boundary_tie_slots": 1,
+      "hits_min_with_ties": 16,
+      "hits_max_with_ties": 16,
+      "hits_expected_with_random_ties": 16.0,
+      "retrospective_capacity_for_90_percent": {
+        "k": 850,
+        "hits": 20,
+        "false_alerts": 830,
+        "missed_frauds": 2,
+        "precision": 0.023529411764705882,
+        "recall": 0.9090909090909091,
+        "boundary_tie_size": 1,
+        "boundary_tie_slots": 1,
+        "hits_min_with_ties": 20,
+        "hits_max_with_ties": 20,
+        "hits_expected_with_random_ties": 20.0
+      }
+    },
+    "uniform": {
+      "average_precision": 0.6977012798037999,
+      "k": 100,
+      "hits": 16,
+      "false_alerts": 84,
+      "missed_frauds": 6,
+      "precision": 0.16,
+      "recall": 0.7272727272727273,
+      "boundary_tie_size": 1,
+      "boundary_tie_slots": 1,
+      "hits_min_with_ties": 16,
+      "hits_max_with_ties": 16,
+      "hits_expected_with_random_ties": 16.0,
+      "retrospective_capacity_for_90_percent": {
+        "k": 1361,
+        "hits": 20,
+        "false_alerts": 1341,
+        "missed_frauds": 2,
+        "precision": 0.014695077149155033,
+        "recall": 0.9090909090909091,
+        "boundary_tie_size": 1,
+        "boundary_tie_slots": 1,
+        "hits_min_with_ties": 20,
+        "hits_max_with_ties": 20,
+        "hits_expected_with_random_ties": 20.0
+      }
+    },
+    "density_16_c4_tree25": {
+      "average_precision": 0.6190391695485981,
+      "k": 100,
+      "hits": 17,
+      "false_alerts": 83,
+      "missed_frauds": 5,
+      "precision": 0.17,
+      "recall": 0.7727272727272727,
+      "boundary_tie_size": 2,
+      "boundary_tie_slots": 1,
+      "hits_min_with_ties": 17,
+      "hits_max_with_ties": 17,
+      "hits_expected_with_random_ties": 17.0,
+      "retrospective_capacity_for_90_percent": {
+        "k": 3902,
+        "hits": 20,
+        "false_alerts": 3882,
+        "missed_frauds": 2,
+        "precision": 0.005125576627370579,
+        "recall": 0.9090909090909091,
+        "boundary_tie_size": 2,
+        "boundary_tie_slots": 1,
+        "hits_min_with_ties": 19,
+        "hits_max_with_ties": 20,
+        "hits_expected_with_random_ties": 19.5
+      }
+    }
+  }
+}
